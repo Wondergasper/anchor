@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCHOR | Find Stillness, Gain Clarity</title>
+    <meta name="description"
+        content="A quiet, intentional platform for personal growth through daily guidance, reflection, and spiritual alignment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-warm: #F7F5F0;
+            --bg-cream: #FFFDF8;
+            --ink: #1A1A18;
+            --ink-soft: #3D3D3A;
+            --ink-muted: #6B6B66;
+            --terracotta: #C4775D;
+            --sage: #7A9E7E;
+            --stone: #9B9586;
+            --sand: #D4CFC4;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 5vw, 4rem);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 1.25rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(247, 245, 240, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 5vw, 4rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            letter-spacing: 0.25em;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.25rem;
+            background: var(--ink);
+            color: var(--white) !important;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--terracotta) !important;
+            color: var(--white) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 0 4rem;
+            position: relative;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 540px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.08;
+            margin-bottom: 1.25rem;
+            color: var(--ink);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+            line-height: 1.75;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.75rem;
+            background: var(--ink);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 480px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 60px;
+            overflow: hidden;
+        }
+
+        .hero-image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(247, 245, 240, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .hero-quote {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            max-width: 280px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+        }
+
+        .hero-quote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--ink-soft);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-quote cite {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            font-style: normal;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--sand);
+        }
+
+        .about h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+            line-height: 1.85;
+        }
+
+        .about-text p+p {
+            margin-top: 1.25rem;
+        }
+
+        .about-highlight {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-cream);
+            border-left: 2px solid var(--sage);
+        }
+
+        .about-highlight p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--ink);
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            font-weight: 300;
+            color: var(--sand);
+            line-height: 1;
+            opacity: 0.5;
+            position: absolute;
+            top: -2rem;
+            right: 0;
+        }
+
+        .values-list {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .value-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .value-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--terracotta);
+        }
+
+        .value-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .value-content p {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        /* --- Programs Section --- */
+        .programs {
+            padding: 5rem 0;
+            background: var(--ink);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .programs::before {
+            content: 'ANCHOR';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18vw;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            opacity: 0.03;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .programs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3.5rem;
+            gap: 2rem;
+        }
+
+        .programs h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            max-width: 450px;
+            line-height: 1.25;
+        }
+
+        .programs-desc {
+            max-width: 340px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: right;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .program-card {
+            background: var(--ink);
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+        }
+
+        .program-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .program-duration {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 0.75rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+
+        .program-card p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .program-icon {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .program-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* --- Process Section --- */
+        .process {
+            padding: 6rem 0;
+        }
+
+        .process-header {
+            text-align: center;
+            max-width: 550px;
+            margin: 0 auto 4rem;
+        }
+
+        .process h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .process-header p {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 18%;
+            right: 18%;
+            height: 1px;
+            background: var(--sand);
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-cream);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .step-number span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--terracotta);
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        /* --- Join Section --- */
+        .join {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #F0EDE6 0%, #E8E4DB 100%);
+        }
+
+        .join-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .join-content h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.25;
+        }
+
+        .join-content p {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .join-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+        }
+
+        .benefit svg {
+            width: 16px;
+            height: 16px;
+            color: var(--sage);
+            flex-shrink: 0;
+        }
+
+        .form-container {
+            background: var(--white);
+            padding: 2.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            font-size: 1.35rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+            color: var(--ink-soft);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid var(--sand);
+            background: var(--bg-cream);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--ink);
+            background: var(--white);
+        }
+
+        .form-group input::placeholder {
+            color: var(--stone);
+        }
+
+        .checkbox-group {
+            margin: 1.5rem 0;
+        }
+
+        .checkbox-group>label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            color: var(--ink-soft);
+        }
+
+        .checkbox-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.85rem;
+            background: var(--bg-cream);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .checkbox-item:hover {
+            background: var(--sand);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--terracotta);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--ink);
+            color: var(--white);
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--terracotta);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 4rem 0 2rem;
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 260px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 0.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-credit {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-credit strong {
+            color: var(--terracotta);
+        }
+
+        /* --- Mobile Menu --- */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-cream);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--ink);
+            text-decoration: none;
+            margin: 0.75rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--terracotta);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-close svg {
+            width: 28px;
+            height: 28px;
+            color: var(--ink);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .programs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-visual {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 6rem 0 3rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-text {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .hero-eyebrow {
+                font-size: 0.65rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem;
+                max-width: 100%;
+                font-size: 0.95rem;
+            }
+
+            .hero-visual {
+                height: 320px;
+                margin: 0 -1.25rem;
+            }
+
+            .hero-image-wrapper {
+                bottom: 80px;
+            }
+
+            .hero-quote {
+                left: 1rem;
+                right: 1rem;
+                max-width: none;
+                padding: 1.25rem;
+            }
+
+            .hero-quote p {
+                font-size: 0.95rem;
+            }
+
+            .about {
+                padding: 4rem 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-number {
+                display: none;
+            }
+
+            .about h2 {
+                font-size: 1.75rem;
+            }
+
+            .about-highlight {
+                padding: 1.25rem;
+            }
+
+            .about-highlight p {
+                font-size: 1rem;
+            }
+
+            .values-list {
+                margin-top: 2rem;
+            }
+
+            .programs {
+                padding: 4rem 0;
+            }
+
+            .programs-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .programs h2 {
+                font-size: 1.75rem;
+            }
+
+            .programs-desc {
+                text-align: left;
+                max-width: 100%;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-card {
+                min-height: auto;
+                padding: 1.75rem;
+            }
+
+            .process {
+                padding: 4rem 0;
+            }
+
+            .process-header {
+                margin-bottom: 3rem;
+            }
+
+            .process h2 {
+                font-size: 1.75rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .step-number {
+                width: 80px;
+                height: 80px;
+            }
+
+            .step-number span {
+                font-size: 1.75rem;
+            }
+
+            .join {
+                padding: 4rem 0;
+            }
+
+            .join-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .join-content {
+                text-align: center;
+            }
+
+            .join-content h2 {
+                font-size: 1.75rem;
+            }
+
+            .join-benefits {
+                align-items: center;
+            }
+
+            .checkbox-options {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.75rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-visual {
+                height: 280px;
+            }
+
+            .btn-primary {
+                padding: 0.85rem 1.5rem;
+                font-size: 0.85rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about h2,
+            .programs h2,
+            .process h2,
+            .join-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-container {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .form-title {
+                font-size: 1.2rem;
+            }
+
+            .checkbox-item {
+                padding: 0.6rem 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="mainNav">
+        <div class="nav-inner">
+            <a href="#" class="logo">ANCHOR</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#process">How it Works</a>
+                <a href="#join" class="nav-cta">Begin Your Journey</a>
+            </div>
+            <button class="mobile-toggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" id="menuClose">
+            <i data-lucide="x"></i>
+        </button>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#process">How it Works</a>
+        <a href="#join">Begin Your Journey</a>
+    </div>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">Personal Growth · Intentional Living</p>
+                    <h1>Find stillness.<br><em>Gain clarity.</em></h1>
+                    <p class="hero-desc">
+                        A quiet space for reflection, reading, and alignment. Daily guidance delivered to you—no apps,
+                        no noise, just intention.
+                    </p>
+                    <a href="#join" class="btn-primary">
+                        Start Your Journey
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <img src="C:/Users/VICTORIA GASPER/.gemini/antigravity/brain/af28a961-a946-4dc2-a8c3-b04ee5c4da34/hero_meditation_1767739756893.png"
+                            alt="Person journaling peacefully" class="hero-image">
+                    </div>
+                    <div class="hero-quote">
+                        <p>"We have this hope as an anchor for the soul, firm and secure."</p>
+                        <cite>— Hebrews 6:19</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="about-label">What is Anchor</p>
+                    <h2>A quiet, intentional<br>approach to life, faith,<br>and personal growth</h2>
+
+                    <div class="about-highlight">
+                        <p>"No hype. No pressure. Just gentle, daily guidance to help you become who you're meant to
+                            be."</p>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <span class="about-number">01</span>
+                    <div class="about-text">
+                        <p>
+                            Anchor is a platform built for those seeking meaning beyond the noise. Through short, daily
+                            exercises delivered via WhatsApp and email, you'll engage in reflection, reading,
+                            journaling, and prayer.
+                        </p>
+                        <p>
+                            Each program is designed to help your mind, body, and spirit find alignment—at your own
+                            pace, in your own time, without the pressure of apps or notifications.
+                        </p>
+                    </div>
+
+                    <div class="values-list">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i data-lucide="sparkles"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Intentional Design</h4>
+                                <p>Every exercise is crafted with purpose and care</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i data-lucide="heart"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Judgment-Free Space</h4>
+                                <p>No tracking, no streaks—just genuine growth</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i data-lucide="compass"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Guided But Flexible</h4>
+                                <p>Move at your pace with daily direction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="programs">
+        <div class="container">
+            <div class="programs-header">
+                <h2>Choose your path<br>to transformation</h2>
+                <p class="programs-desc">Each program focuses on a specific area of growth. Select one or combine
+                    several for a holistic journey.</p>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card">
+                    <span class="program-duration">21 Days</span>
+                    <h3>Spiritual Reset</h3>
+                    <p>Reconnect with your core through prayer, reading, silence, and spiritual alignment practices.</p>
+                    <div class="program-icon">
+                        <i data-lucide="flame"></i>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <span class="program-duration">14 Days</span>
+                    <h3>Discipline Reset</h3>
+                    <p>Master your habits, sleep patterns, phone usage, and time management for a focused life.</p>
+                    <div class="program-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <span class="program-duration">30 Days</span>
+                    <h3>Mental Clarity</h3>
+                    <p>Clear the mental fog through thought work, journaling, and emotional regulation practices.</p>
+                    <div class="program-icon">
+                        <i data-lucide="brain"></i>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <span class="program-duration">21 Days</span>
+                    <h3>Purpose & Career</h3>
+                    <p>Skill audits, vision casting, and work discipline exercises to direct your professional path.</p>
+                    <div class="program-icon">
+                        <i data-lucide="compass"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <div class="process-header">
+                <h2>How the journey unfolds</h2>
+                <p>Three simple steps to begin your transformation. No complicated setup, no downloads required.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">
+                        <span>01</span>
+                    </div>
+                    <h3>Choose Your Path</h3>
+                    <p>Select one or more programs that align with where you are and where you want to be.</p>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">
+                        <span>02</span>
+                    </div>
+                    <h3>Receive Daily Guidance</h3>
+                    <p>Each morning, a thoughtful message arrives via WhatsApp and email with your exercise.</p>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">
+                        <span>03</span>
+                    </div>
+                    <h3>Reflect & Grow</h3>
+                    <p>Spend a few quiet minutes in journaling, prayer, or reflection—at your own pace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="join">
+        <div class="container">
+            <div class="join-wrapper">
+                <div class="join-content">
+                    <h2>Begin your journey<br>toward clarity</h2>
+                    <p>
+                        Join Anchor today and start receiving daily guidance that meets you exactly where you are. Every
+                        program is free—always.
+                    </p>
+
+                    <div class="join-benefits">
+                        <div class="benefit">
+                            <i data-lucide="check"></i>
+                            <span>Completely free, no hidden costs</span>
+                        </div>
+                        <div class="benefit">
+                            <i data-lucide="check"></i>
+                            <span>Delivered via WhatsApp & email</span>
+                        </div>
+                        <div class="benefit">
+                            <i data-lucide="check"></i>
+                            <span>No app downloads required</span>
+                        </div>
+                        <div class="benefit">
+                            <i data-lucide="check"></i>
+                            <span>Start anytime, go at your pace</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3 class="form-title">Start Your Journey</h3>
+                    <form id="anchorForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" name="phone" placeholder="+234..." required>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label>Select Your Program(s)</label>
+                            <div class="checkbox-options">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="program" value="spiritual">
+                                    Spiritual Reset
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="program" value="discipline">
+                                    Discipline Reset
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="program" value="mental">
+                                    Mental Clarity
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="program" value="purpose">
+                                    Purpose & Career
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Begin Free</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">ANCHOR</a>
+                    <p>"A quiet, intentional approach to life, faith, and clarity."</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <a href="#programs">Spiritual Reset</a>
+                    <a href="#programs">Discipline Reset</a>
+                    <a href="#programs">Mental Clarity</a>
+                    <a href="#programs">Purpose & Career</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#about">About Anchor</a>
+                    <a href="#process">How It Works</a>
+                    <a href="#join">Join Free</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Anchor. All rights reserved.</p>
+                <p class="footer-credit">Guided by <strong>Gasper Wonder</strong> — Apostle of Tech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuClose = document.getElementById('menuClose');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.getElementById('anchorForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'Welcome aboard...';
+            btn.style.background = '#7A9E7E';
+
+            setTimeout(() => {
+                alert('Welcome to Anchor! Check your WhatsApp and email tomorrow morning for your first session.');
+                this.reset();
+                btn.innerText = originalText;
+                btn.style.background = '';
+            }, 1000);
+        });
+    </script>
+
+</body>
+
+</html>
